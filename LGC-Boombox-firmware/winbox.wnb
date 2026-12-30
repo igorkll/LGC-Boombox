@@ -204,7 +204,7 @@
   "DisableNtp": true,
   "RealTimeIsUniversal": false,
   "services_stop": "",
-  "services_start": "",
+  "services_start": "bthserv\nRpcSs\nDcomLaunch\nRpcEptMapper",
   "services_deleteFromList": "",
   "services_stopOnlyList": false,
   "services_startOnlyList": false,
