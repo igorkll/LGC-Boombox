@@ -11,7 +11,7 @@
   "ProgramArgs": "",
   "RawCommand": "",
   "WebSite": "",
-  "PostInstall_bat": null,
+  "PostInstall_bat": "setup.bat",
   "PostInstall_reg": null,
   "PostInstall_user_bat": null,
   "PostInstall_user_reg": null,
