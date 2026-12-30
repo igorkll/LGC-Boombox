@@ -14,7 +14,7 @@
 ## software required for assembly
 * winbox maker (my tool for creating an embedded version of windows): https://github.com/igorkll/WinBox-Maker/releases
 * visual studio with tools for building C++ and C#
-* nodeJS (don't forget to check the box in the NodeJS installer so that it downloads all dependencies)
+* nodeJS 22 LTS (don't forget to check the box in the NodeJS installer so that it downloads all dependencies)
 * openSCAD
 * rufus
 * windows 10 enterprise / windows 10 iot enterprise - iso image
