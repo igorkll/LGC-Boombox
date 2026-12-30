@@ -21,7 +21,7 @@
   "StandbyTimeout": 0,
   "HibernateTimeout": 0,
   "DiskTimeout": 0,
-  "action_powerButton": 3,
+  "action_powerButton": 0,
   "action_sleepButton": 0,
   "action_closingLaptop": 0,
   "ScreenTimeout_dc": 0,

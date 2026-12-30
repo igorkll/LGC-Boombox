@@ -7,7 +7,8 @@
         <div class="tablink" id="setting_light_button">light</div>
         <div class="tablink" id="setting_syssound_button">system sounds</div>
         <div class="tablink" id="setting_aux_button">aux</div>
-        <div class="tablink" id="setting_debug_button" style="display: none;">debug</div>
+        <div class="tablink" id="setting_windows_button">Windows settings</div>
+        <div class="tablink" id="setting_debug_button">debug</div>
     </div>
     <div class="tabhost" id="settings_tabhost">
         <div class="tab settings-tab scrollable" id="setting_wallpaper_panel" style="flex-wrap: wrap;"></div>
@@ -137,6 +138,7 @@
                 </custom-button>
             </div>
         </div>
+
         <div class="tab settings-tab scrollable" id="setting_debug_panel" style="flex-direction: column;">
             <custom-button class="settings-item" id="setting_reboot_to_desktop" style="min-width: 50%;" _style="font-size: 6vh;">
                 reboot to desktop
@@ -146,6 +148,9 @@
             </custom-button>
             <custom-button class="settings-item" id="setting_cmd" style="min-width: 50%;" _style="font-size: 6vh;">
                 open cmd.exe
+            </custom-button>
+            <custom-button class="settings-item" id="setting_taskmgr" style="min-width: 50%;" _style="font-size: 6vh;">
+                open taskmgr.exe
             </custom-button>
             <custom-button class="settings-item" id="setting_run_script" style="min-width: 50%;" _style="font-size: 6vh;">
                 run script

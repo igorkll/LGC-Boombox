@@ -22,6 +22,10 @@ const sudo = require('sudo-prompt');
     addSettingsTab("light");
     addSettingsTab("aux");
     addSettingsTab("debug");
+
+    document.getElementById("setting_windows_button").addEventListener("click", () => {
+        exec("start ms-settings:");
+    });
 }
 
 function addSwitch(panel, name, title=null) {
@@ -295,6 +299,10 @@ function updateAllFunctions(updateFunctions) {
 
     document.getElementById('setting_cmd').addEventListener('custom_click', () => {
         exec('start "" /max cmd.exe');
+    });
+
+    document.getElementById('setting_taskmgr').addEventListener('custom_click', () => {
+        exec('start "" /max taskmgr.exe');
     });
 
     document.getElementById('setting_run_script').addEventListener('custom_click', async () => {
