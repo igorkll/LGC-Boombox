@@ -6,9 +6,17 @@ using Windows.Devices.Radios;
 
 class Program
 {
-    [DllImport("irprops.cpl", SetLastError = true)]
+    [DllImport("bthprops.cpl")]
     [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool BluetoothEnableDiscovery(IntPtr hRadio, bool fEnabled);
+    static extern bool BluetoothEnableIncomingConnections(
+        IntPtr hRadio, bool enabled
+    );
+
+    [DllImport("bthprops.cpl")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    static extern bool BluetoothEnableDiscovery(
+        IntPtr hRadio, bool enabled
+    );
 
     static async Task Main(string[] args)
     {
@@ -26,13 +34,24 @@ class Program
                     Console.WriteLine($"target: {state}");
                     Console.WriteLine($"result: {await radio.SetStateAsync(state ? RadioState.On : RadioState.Off)}");
                     Console.WriteLine($"new state: {radio.State}");
-
-                    if (state)
-                    {
-                        bool ok = BluetoothEnableDiscovery(IntPtr.Zero, true);
-                        Console.WriteLine($"Discoverable mode: {ok}");
-                    }
                 }
+            }
+
+            if (state)
+            {
+                bool incoming = BluetoothEnableIncomingConnections(
+                    IntPtr.Zero,
+                    true
+                );
+                Console.WriteLine($"Incoming connections: {incoming}");
+
+                bool discovery = BluetoothEnableDiscovery(
+                    IntPtr.Zero,
+                    true
+                );
+                Console.WriteLine($"Discoverable: {discovery}");
+
+                await Task.Delay(Timeout.Infinite);
             }
         }
     }
