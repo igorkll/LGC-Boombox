@@ -18,6 +18,12 @@ class Program
         IntPtr hRadio, bool enabled
     );
 
+    [DllImport("BluetoothApis.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+        static extern bool BthpEnableConnectableAndDiscoverable(
+        IntPtr hRadio, bool enabled1, bool enabled2
+    );
+
     static async Task Main(string[] args)
     {
         var radios = await Radio.GetRadiosAsync();
@@ -50,6 +56,12 @@ class Program
                     true
                 );
                 Console.WriteLine($"Discoverable: {discovery}");
+
+                bool BthpEnableConnectableAndDiscoverable_res = BthpEnableConnectableAndDiscoverable(
+                    IntPtr.Zero,
+                    true, true
+                );
+                Console.WriteLine($"BthpEnableConnectableAndDiscoverable: {BthpEnableConnectableAndDiscoverable_res}");
 
                 await Task.Delay(Timeout.Infinite);
             }

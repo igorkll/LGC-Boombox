@@ -9,3 +9,6 @@ reg add "HKLM\Software\Microsoft\Bluetooth\sys" /v Power /t REG_DWORD /d 1 /f
 reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Bluetooth\Settings" /v DisablePromptOnSecurePairing /t REG_DWORD /d 1 /f
 reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Bluetooth\Settings" /v AutoAcceptPairingRequests /t REG_DWORD /d 1 /f
 reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Bluetooth\DefaultSettings" /v Enable /t REG_DWORD /d 1 /f
+
+reg add "HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Bluetooth" /v AllowDiscoverableMode /t REG_DWORD /d 1 /f
+reg add "HKLM\SYSTEM\CurrentControlSet\Services\BTHPORT\Parameters" /v "Write Scan Enable" /t REG_BINARY /d 03 /f
