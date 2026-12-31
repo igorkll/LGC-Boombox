@@ -6,9 +6,9 @@ const mm = require('music-metadata');
 const os = require('os');
 const fs = require('fs');
 
-const A2DP_EXE = path.join(__dirname, '../../A2DPSink/A2DPSink.exe');
-const AUDIO_CAPTURE_EXE = path.join(__dirname, '../../AudioCapture/AudioCapture.exe');
-const BT_SWITCH_EXE = path.join(__dirname, '../../BtSwitch/BtSwitch.exe');
+const A2DP_EXE = 'C:\\WinboxProgram\\A2DPSink\\A2DPSink.exe';
+const AUDIO_CAPTURE_EXE = 'C:\\WinboxProgram\\AudioCapture\\AudioCapture.exe';
+const BT_SWITCH_EXE ='C:\\WinboxProgram\\BtSwitch\\BtSwitch.exe';
 const PSEXEC64 = 'PsExec64.exe';
 
 let quitting = false;
@@ -130,7 +130,6 @@ app.whenReady().then(() => {
     
     const a2dpChild = spawn(PSEXEC64, [
         '-s',
-        '-i',
         '-d',
         '-accepteula',
         A2DP_EXE
@@ -178,7 +177,6 @@ ipcMain.handle('get-track-cover', async (event, filePath) => {
 ipcMain.handle('bt-switch', async (event, newstate) => {
     const btChild = spawn(PSEXEC64, [
         '-s',
-        '-i',
         '-d',
         '-accepteula',
         BT_SWITCH_EXE,
