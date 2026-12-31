@@ -57,12 +57,20 @@ class Program
                 );
                 Console.WriteLine($"Discoverable: {discovery}");
 
-                bool BthpEnableConnectableAndDiscoverable_res = BthpEnableConnectableAndDiscoverable(
-                    IntPtr.Zero,
-                    true, true
-                );
-                Console.WriteLine($"BthpEnableConnectableAndDiscoverable: {BthpEnableConnectableAndDiscoverable_res}");
-
+                try
+                {
+                    bool BthpEnableConnectableAndDiscoverable_res = BthpEnableConnectableAndDiscoverable(
+                        IntPtr.Zero,
+                        true, true
+                    );
+                    Console.WriteLine($"BthpEnableConnectableAndDiscoverable: {BthpEnableConnectableAndDiscoverable_res}");
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Fatal: {ex}");
+                    Environment.ExitCode = 1;
+                }
+                
                 await Task.Delay(Timeout.Infinite);
             }
         }
