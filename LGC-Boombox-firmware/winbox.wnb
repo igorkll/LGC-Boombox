@@ -205,7 +205,7 @@
   "RealTimeIsUniversal": false,
   "services_stop": "",
   "services_start": "bthserv\nRpcSs\nDcomLaunch\nRpcEptMapper",
-  "services_deleteFromList": "DevicePickerUserSvc\nDevicesFlowUserSvc",
+  "services_deleteFromList": "DevicePickerUserSvc\nDevicesFlowUserSvc\nShellHWDetection\nSSDPSRV\nCDPUserSvc",
   "services_stopOnlyList": false,
   "services_startOnlyList": false,
   "TimeZoneKeyName": "UTC",
