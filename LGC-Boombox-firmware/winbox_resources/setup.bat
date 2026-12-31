@@ -12,3 +12,6 @@ reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Bluetooth\DefaultSett
 
 reg add "HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Bluetooth" /v AllowDiscoverableMode /t REG_DWORD /d 1 /f
 reg add "HKLM\SYSTEM\CurrentControlSet\Services\BTHPORT\Parameters" /v "Write Scan Enable" /t REG_BINARY /d 03 /f
+
+reg add "HKLM\SYSTEM\CurrentControlSet\Services\BTHPORT\Parameters" /v "COD Major" /t REG_DWORD /d 4 /f
+reg add "HKLM\SYSTEM\CurrentControlSet\Services\BTHPORT\Parameters" /v "COD Type" /t REG_DWORD /d 5 /f
