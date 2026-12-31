@@ -4,6 +4,7 @@ REM === Kill processes ===
 taskkill /IM boomUI.exe /F >nul 2>&1
 taskkill /IM AudioCapture.exe /F >nul 2>&1
 taskkill /IM A2DPSink.exe /F >nul 2>&1
+taskkill /IM BtSwitch.exe /F >nul 2>&1
 
 REM === Get the current script folder ===
 setlocal

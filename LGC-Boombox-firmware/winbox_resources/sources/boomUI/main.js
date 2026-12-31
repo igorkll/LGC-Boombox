@@ -6,6 +6,11 @@ const mm = require('music-metadata');
 const os = require('os');
 const fs = require('fs');
 
+const A2DP_EXE = path.join(__dirname, '../../A2DPSink/A2DPSink.exe');
+const AUDIO_CAPTURE_EXE = path.join(__dirname, '../../AudioCapture/AudioCapture.exe');
+const BT_SWITCH_EXE = path.join(__dirname, '../../BtSwitch/BtSwitch.exe');
+const PSEXEC64 = 'PsExec64.exe';
+
 let quitting = false;
 let audioCaptureChild = null;
 
@@ -75,33 +80,6 @@ app.whenReady().then(() => {
         execSync('taskkill /IM AudioCapture.exe /F', { stdio: 'ignore' });
     } catch (_) { /* не запущен — ок */ }
 
-    const A2DP_EXE = path.join(__dirname, '../../A2DPSink/A2DPSink.exe');
-    const AUDIO_CAPTURE_EXE = path.join(__dirname, '../../AudioCapture/AudioCapture.exe');
-    const PSEXEC64 = 'PsExec64.exe';
-
-    const a2dpChild = spawn(PSEXEC64, [
-        '-s',
-        '-i',
-        '-d',
-        '-accepteula',
-        A2DP_EXE
-    ], {
-        detached: true,
-        stdio: 'ignore',
-        windowsHide: true,
-    });
-
-    a2dpChild.unref();
-
-    a2dpChild.on('error', (err) => {
-        console.error('PsExec spawn error:', err.message);
-    });
-    a2dpChild.on('exit', (code, signal) => {
-        if (code !== 0) {
-            console.error(`PsExec exited: code=${code}, signal=${signal} — проверьте права администратора и PATH`);
-        }
-    });
-
     // AudioCapture — привязан к pipe, живёт только пока жив Electron
     function startAudioCapture() {
         if (quitting) return;
@@ -147,6 +125,32 @@ app.whenReady().then(() => {
         console.log('pipe created: LGCBoombox_AudioCapture');
         startAudioCapture();   // запускаем ТОЛЬКО когда pipe готов
     });
+
+    // -------------------------- a2dp sink
+    
+    const a2dpChild = spawn(PSEXEC64, [
+        '-s',
+        '-i',
+        '-d',
+        '-accepteula',
+        A2DP_EXE
+    ], {
+        detached: true,
+        stdio: 'ignore',
+        windowsHide: true,
+    });
+
+    a2dpChild.unref();
+
+    a2dpChild.on('error', (err) => {
+        console.error('PsExec spawn error:', err.message);
+    });
+
+    a2dpChild.on('exit', (code, signal) => {
+        if (code !== 0) {
+            console.error(`PsExec exited: code=${code}, signal=${signal}`);
+        }
+    });
 });
 
 ipcMain.on('quit-app', () => {
@@ -169,4 +173,31 @@ ipcMain.handle('get-track-cover', async (event, filePath) => {
         console.error('Error reading metadata:', err.message);
         return null;
     }
+});
+
+ipcMain.handle('bt-switch', async (event, newstate) => {
+    const btChild = spawn(PSEXEC64, [
+        '-s',
+        '-i',
+        '-d',
+        '-accepteula',
+        BT_SWITCH_EXE,
+        '--enable', newstate ? 'true' : 'false'
+    ], {
+        detached: true,
+        stdio: 'ignore',
+        windowsHide: true,
+    });
+
+    btChild.unref();
+
+    btChild.on('error', (err) => {
+        console.error('PsExec spawn error:', err.message);
+    });
+
+    btChild.on('exit', (code, signal) => {
+        if (code !== 0) {
+            console.error(`PsExec exited: code=${code}, signal=${signal}`);
+        }
+    });
 });
