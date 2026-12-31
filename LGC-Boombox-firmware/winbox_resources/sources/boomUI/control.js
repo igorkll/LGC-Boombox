@@ -8,15 +8,13 @@ document.getElementById('poweroff_button').addEventListener('custom_click', () =
         } else if (index == 1) {
             shutdown(true);
         } else if (index == 2) {
-            exec('start "" /max explorer.exe');
-        } else if (index == 3) {
             const child = spawn('wscript.exe', ['C:\\WinboxApi\\reboot_to_recovery.vbs'], {
                 windowsHide: true,
                 detached: true
             });
             child.unref(); 
         }
-    }, ["shutdown", "reboot", "windows", "recovery", "cancel"], "power options");
+    }, ["shutdown", "reboot", "recovery", "cancel"], "power options");
 })
 
 let volumeSlider = null;
