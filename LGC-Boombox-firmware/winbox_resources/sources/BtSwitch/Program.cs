@@ -1,10 +1,15 @@
 ﻿using System;
+using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 using Windows.Devices.Radios;
 
 class Program
 {
+    [DllImport("irprops.cpl", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool BluetoothEnableDiscovery(IntPtr hRadio, bool fEnabled);
+
     static async Task Main(string[] args)
     {
         var radios = await Radio.GetRadiosAsync();
@@ -21,6 +26,12 @@ class Program
                     Console.WriteLine($"target: {state}");
                     Console.WriteLine($"result: {await radio.SetStateAsync(state ? RadioState.On : RadioState.Off)}");
                     Console.WriteLine($"new state: {radio.State}");
+
+                    if (state)
+                    {
+                        bool ok = BluetoothEnableDiscovery(IntPtr.Zero, true);
+                        Console.WriteLine($"Discoverable mode: {ok}");
+                    }
                 }
             }
         }

@@ -9,7 +9,7 @@ const fs = require('fs');
 const A2DP_EXE = 'C:\\WinboxProgram\\A2DPSink\\A2DPSink.exe';
 const AUDIO_CAPTURE_EXE = 'C:\\WinboxProgram\\AudioCapture\\AudioCapture.exe';
 const BT_SWITCH_EXE ='C:\\WinboxProgram\\BtSwitch\\BtSwitch.exe';
-const PSEXEC64 = 'PsExec64.exe';
+const PSEXEC64 = 'C:\\WinboxProgram\\executable\\PsExec64.exe';
 
 let quitting = false;
 let audioCaptureChild = null;
