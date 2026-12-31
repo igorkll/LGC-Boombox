@@ -22,10 +22,6 @@ const sudo = require('sudo-prompt');
     addSettingsTab("light");
     addSettingsTab("aux");
     addSettingsTab("debug");
-
-    document.getElementById("setting_windows_button").addEventListener("click", () => {
-        exec("start ms-settings:");
-    });
 }
 
 function addSwitch(panel, name, title=null) {
